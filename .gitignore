@@ -1,0 +1,16 @@
+# macOS files
+.DS_Store
+
+# Downloaded archives
+*.zip
+
+# Website previews
+*-Preview.html
+
+# Cover images and screenshots
+*-Cover.jpg
+*-Screenshot.jpg
+
+# Original extracted folders
+2026-Journey-Website/
+Journey-2026-V3/
