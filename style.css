@@ -235,3 +235,82 @@ html{scroll-padding-bottom:70px}
  .hero{height:calc(100svh - 45px)}
  .footer{padding-bottom:2.5rem}
 }
+select{color:var(--fg);background:#1b2924;padding:.45rem .5rem;min-height:40px;border:1px solid #ffffff44;border-radius:5px;font:inherit;font-size:.9rem}
+input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+.start,.puzzleTop,.quizsetup,.footer nav,.snowbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.start{gap:.8rem}
+.secondary{background:#0a171660;border:1px solid #ffffff90}
+.secondary:hover,.footer a:hover{color:var(--accent)}
+.hero-intro{max-width:38rem;text-wrap:pretty}
+#track{width:10rem;min-height:34px;border:none;background:#17261f}
+.player{border-radius:9px}
+.snowbox{color:#f0ce9a}
+#snowamount{min-width:2rem}
+#map{max-width:650px;margin-block:1rem}
+#map summary{width:max-content;border-bottom:1px solid #e8b86e60;padding:.4rem 0}
+.wa{position:relative;background:#10282f;border-radius:8px;margin-top:1rem}
+.wa canvas{width:100%;display:block}
+.wa button{position:absolute;left:26%;top:20%;transform:translate(-12px,-50%);border:none;background:#101715ed;padding:.6rem 8px;color:#ffdb9e;border-radius:4px;font:500 .9rem var(--sans)}
+.wa button:last-child{left:43%;top:87%}
+.wa button:before{content:'';width:9px;height:9px;display:inline-block;background:var(--accent);border-radius:50%;margin-right:6px}
+.wa button:hover{background:#0b1511;outline:1px solid var(--accent)}
+#map p{color:var(--muted);font-size:.9rem}
+.stats a{border-top:1px solid #ffffff42;padding-top:1rem;color:var(--muted)}
+.stats a:hover,.stats a:focus{border-color:var(--accent);color:var(--accent)}
+#puzzle{max-width:540px}
+.puzzleTop{justify-content:space-between}
+#puzzle .options button{padding:.45rem .55rem}
+#puzzleInfo{color:var(--accent)}
+#trivia{scroll-margin-top:15px}
+.quizsetup{margin:1rem 0}
+.quizsetup label{display:flex;align-items:center;gap:5px}
+#timer{float:right;color:#ffcd86}
+#flow{color:var(--accent);font-size:.88rem}
+.cached i:last-of-type{opacity:.25}
+.cached i:last-of-type:after{animation:none}
+.path span{border:1px solid #ffffff32;border-radius:5px;padding:10px 2px;width:28%;overflow-wrap:anywhere}
+.footer nav a{font-size:.96rem;color:var(--accent);white-space:nowrap;padding:.5rem 0}
+.footer{padding-bottom:8rem}
+#transport{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(465px,96vw);z-index:30;padding:.45rem .9rem .6rem;background:#101915f7;border:1px solid #b6c5af50;box-shadow:0 12px 40px #0007;border-radius:14px}
+#transport input{width:100%;display:block;margin:0 0 3px}
+.transportRow{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.transportRow button{background:none;border:none;color:var(--fg);min-width:34px;min-height:38px;font-size:1.15rem;padding:0;line-height:1}
+#clock{font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+#toggleStory{font-size:.94rem;color:var(--accent);min-width:60px}
+#speed{padding:2px;min-height:32px}
+.tour .player{bottom:1rem;left:1rem}
+.tour{scroll-padding-bottom:140px}
+.tour .hero-bottom{display:none}
+.tour #rail{z-index:7}
+#next .button{margin:4px}
+@media(max-width:1350px) and (min-width:851px){.tour #transport{left:auto;right:12px;transform:none;width:min(420px,47vw)}.tour #track{width:8rem}}
+@media(max-width:850px){
+ .tour .player{top:0;bottom:auto;left:auto}
+ .player{gap:7px;min-height:45px;padding:0 .4rem;border-radius:0}
+ #track{width:8.2rem;font-size:.83rem}
+ #level{width:60px;margin:0}
+ #sound{font-size:.84rem}
+ .hero-inner{padding-bottom:104px}
+ .start .button{font-size:.9rem;padding:10px 14px}
+ #transport{bottom:env(safe-area-inset-bottom,0);border-radius:10px 10px 0 0;padding:.55rem .5rem}
+ #clock{font-size:.75rem}
+ .transportRow{gap:1px}
+ #speed{width:60px;font-size:.8rem}
+ .transportRow button{min-width:28px}
+ .start{gap:.6rem}
+ #board small{font-size:8px}
+ .path span{font-size:.8rem}
+}
+@media(max-width:480px){
+ .start{display:grid;justify-content:start}
+ .hero{height:auto;min-height:max(640px,calc(100svh - 45px))}
+ .hero-inner{padding:90px var(--gutter)}
+ .hero-intro{font-size:1rem;margin:1.1rem 0}
+ .hero-title{font-size:clamp(2.5rem,12vw,3.6rem)}
+ .year{font-size:clamp(5rem,26vw,7rem)}
+ #track{width:105px}
+}
+
+@media(min-width:851px){
+ .tour #transport{left:auto;right:12px;transform:none;width:min(450px,47vw)}
+}

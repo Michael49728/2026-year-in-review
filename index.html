@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101715">
   <meta name="description" content="A year of new adventures, learning, and beginnings, told through an interactive timeline of 2026.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 — The Journey So Far">
+  <meta property="og:description" content="A two-minute journey through Washington, music, chess and my first quarter at UW Bothell.">
+  <meta property="og:url" content="https://michael49728.github.io/2026-year-in-review/">
+  <meta property="og:image" content="https://michael49728.github.io/2026-year-in-review/assets/share.jpg">
+  <meta property="og:image:alt" content="2026 — The Journey So Far, overlooking a mountain lake at sunrise">
+  <meta name="twitter:card" content="summary_large_image">
   <title>2026 — The Journey So Far</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -19,6 +28,7 @@
   <div class="player">
     <audio id="soundtrack" src="assets/lakeside.mp3" preload="none" loop></audio>
     <button id="sound"><span aria-hidden="true">♫</span> <span id="soundLabel">Play music</span></button>
+    <select id="track" aria-label="Soundtrack"><option value="lakeside">Piano</option><option value="guitar">Acoustic guitar</option><option value="ambient">Cinematic ambient</option></select>
     <input hidden id="level" type="range" min="0" max="100" value="35" aria-label="Music volume">
     <span hidden id="soundStatus" role="status"></span>
   </div>
@@ -30,8 +40,8 @@
       <div class="hero-inner">
         <p class="eyebrow"><span></span> A YEAR IN REVIEW · 2026</p>
         <h1 id="hero-title"><span class="year">2026<span class="year-period">.</span></span><span class="hero-title">The journey<br>so far.</span></h1>
-        <p class="hero-intro">From a lakeside cabin to my first quarter at UW Bothell.</p>
-        <a class="button primary" href="#story">Follow my year</a>
+        <p class="hero-intro">I started the year at a lakeside cabin and ended it building a game with classmates at UW Bothell.</p>
+        <div class="start"><button id="playStory" class="button primary">▶ &nbsp; Play my story · 2 min</button><a class="button secondary" href="#story">Explore manually</a></div>
       </div>
       <div class="hero-bottom"><span></span><span>Scroll to explore <span aria-hidden="true">↓</span></span></div>
     </section>
@@ -44,10 +54,12 @@
   </div></nav>
   <section class="chapter wrap reveal" id="winter">
     <div class="image-frame"><img src="assets/winter.webp" alt="An imagined lakeside cabin in the snow"><div id="snow" aria-hidden="true"></div><span class="image-caption">Washington · Winter camp</span></div>
-    <div class="story-copy"><p class="eyebrow">January</p><h2>A cabin by <em>the lake.</em></h2><p>I can’t quite place the lake on a map anymore. I remember the cabin by the water at winter camp in Washington.</p><p>I went snowboarding that same month. Those are the two ways I remember January — quiet by the lake and moving fast on the slopes.</p></div>
+    <div class="story-copy"><p class="eyebrow">January</p><h2>A cabin by <em>the lake.</em></h2><p>I can’t quite place the lake on a map anymore. I remember the cabin by the water at winter camp in Washington.</p><p>I went snowboarding that same month. Those are the two ways I remember January — quiet by the lake and moving fast on the slopes.</p><label class="snowbox">Snowfall <input id="snowfall" type="range" min="0" max="55" value="35"><output id="snowamount">35</output></label></div>
   </section>
   <section class="journey wrap reveal" id="trips">
     <p class="eyebrow">May through July</p><h2>Days on <em>the road.</em></h2>
+    <details id="map"><summary>Explore Washington <span aria-hidden="true">+</span></summary>
+    <div class="wa"><canvas width="840" height="540" aria-label="Schematic Washington map with Deception Pass in the northwest and the Columbia River along the southern border"></canvas><button data-stop="2">Deception Pass</button><button data-stop="0">Columbia River</button></div><p>Choose a landmark to see its story. The river marks a region, not my exact campsite.</p></details>
     <div class="options" id="routes" role="group" aria-label="Choose a memory">
       <button aria-pressed="true">Columbia River</button><button aria-pressed="false">Nissan off-road</button><button aria-pressed="false">Deception Pass</button><button aria-pressed="false">Kia project</button>
     </div>
@@ -63,10 +75,10 @@
       <p id="hobbyText">Music gave me an idea for something I could build. I wanted our choir to open a song and find the sheet music and practice recording together.</p>
       <div class="options controls"><button id="pauseHobbies" class="toggle">Pause slides</button><button id="playPuzzle" aria-expanded="false" aria-controls="puzzle">Play chess puzzle</button></div>
     </div>
-    <div><div id="puzzle" class="panel" hidden><h3>White to move · Mate in one</h3>
-      <p>Tap the white rook, then its destination.</p><div id="board" role="group" aria-label="Chess puzzle, White at bottom"></div>
-      <p id="reply" role="status">Find the checkmate.</p>
-      <div class="options"><button id="hint">Hint</button><button id="reset">Reset board</button></div>
+    <div><div id="puzzle" class="panel" hidden><div class="puzzleTop"><h3 id="challenge">White to move</h3><select id="difficulty" aria-label="Chess difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+      <p id="puzzleInfo"></p><div id="board" role="group" aria-label="Chess puzzle. White moves first. Use arrows or select two squares."></div>
+      <p id="reply" role="status">Choose a white piece, then its destination.</p>
+      <div class="options"><button id="hint">Hint</button><button id="reset">Reset</button><button id="solve">Solution</button><button id="more">Next puzzle</button></div>
     </div><div class="image-frame" id="hobbyPhoto">
     <img src="assets/music.webp" alt="Acoustic guitar and piano keys in a sunlit room">
     <img hidden src="assets/soccer.webp" alt="A soccer ball on grass near a goal at sunset">
@@ -79,9 +91,11 @@
     <div class="university-body"><div><p class="eyebrow">One finished feature</p><h3>Five questions. Twenty seconds each.</h3>
     <p>For our team’s Discord bot, I built the trivia game. Getting a question on the screen was just the start. What happens if someone joins twice? Can the host play too? Who makes the leaderboard when the clock runs out?</p>
     <p>I finished the single-player and multiplayer modes and tested them on my own Discord server. Working through pull requests with my teammates taught me how much easier a project is when everyone can test it early.</p>
-    <p>Try a five-question sample here. I left the timer off so you can play at your own pace.</p></div>
+    <p>Try a five-question sample here. Turn on the 20-second clock to try the original pace.</p></div>
       <div class="trivia-card" id="trivia">
-      <p class="eyebrow">Browser demo · Solo</p><h3>Trivia break</h3><div id="quiz-progress"></div><h4 id="question" tabindex="-1"></h4><div id="answers" class="answers"></div><p id="quiz-feedback" role="status"></p><button class="button quiz-next" id="quiz-next" hidden>Next question</button>
+      <p class="eyebrow">Browser demo · Solo</p><h3>Trivia break</h3><div class="quizsetup"><select id="category" aria-label="Trivia category"><option>Mixed</option><option>Technology</option><option>Games and music</option><option>My year</option></select>
+      <label><input type="checkbox" id="timed"> 20s timer</label><button class="button primary" id="beginQuiz">Start round</button></div>
+      <span id="timer" hidden></span><div id="quiz-progress"></div><h4 id="question" tabindex="-1"></h4><div id="answers" class="answers"></div><p id="quiz-feedback" role="status"></p><button class="button quiz-next" id="quiz-next" hidden>Next question</button>
     </div></div>
   </section>
   <section class="chapter wrap reveal" id="building">
@@ -89,22 +103,29 @@
     <div class="story-copy"><p class="eyebrow">December · Home lab</p><h2>Following <em>a request.</em></h2>
     <p>By the end of the quarter I was experimenting with a Raspberry Pi at home. Setting up Pi-hole gave me a way to see what happens when a device asks where to find a website.</p>
     <div class="panel" id="lab"><h3>Try a DNS lookup</h3><p>Choose a simulated request. No network traffic is sent.</p>
-    <div class="options" id="lookups"><button aria-pressed="true">Website</button><button aria-pressed="false">Blocked ad</button></div>
+    <div class="options" id="lookups"><button aria-pressed="true">Website</button><button aria-pressed="false">Blocked ad</button><button aria-pressed="false">Cached result</button></div>
     <div class="path"><span>Phone</span><i></i><span>Pi-hole on Pi</span><i></i><span id="endpoint">DNS resolver</span></div>
-    <p id="outcome" role="status">For an allowed domain outside its cache, Pi-hole asks an upstream DNS resolver for the address and passes the answer back.</p></div></div>
+    <p id="flow" aria-hidden="true">Request sent</p><p id="outcome" role="status">For an allowed domain outside its cache, Pi-hole asks an upstream DNS resolver for the address and passes the answer back.</p></div></div>
   </section>
   <section class="reflection wrap reveal" id="summary">
     <p class="eyebrow">2026 in numbers</p><h2>What I’m <em>taking with me.</em></h2>
-    <div class="stats"><div><strong>1</strong>quarter at UW Bothell</div><div><strong>2</strong>trivia game modes</div><div><strong>4</strong>favorite hobbies</div><div><strong>5</strong>questions per round</div></div>
+    <p>Choose a number to revisit the moment.</p><div class="stats"><a href="#university"><strong>1</strong>quarter at UW Bothell</a><a href="#trivia"><strong>2</strong>trivia game modes</a><a href="#hobbies"><strong>4</strong>favorite hobbies</a><a href="#trivia"><strong>5</strong>questions per round</a></div>
     <div class="essay"><h3>What I finished, and what I’m still building</h3>
     <p>I ended the year with two very different projects. My teammates could play a round of trivia in Discord. I still had work to do on the choir application I’d started for sheet music and recordings.</p>
     <p>Working on the bot taught me to get something small into people’s hands early. That’s the lesson I want to bring to the choir website. I want someone to be able to find a song, open the music and listen to a recording in one place.</p></div>
   </section>
     <section class="future" id="next" aria-labelledby="future-title">
       <img src="assets/dawn.webp" alt="" loading="lazy"><div class="future-shade"></div>
-      <div class="future-inner wrap reveal"><p class="eyebrow"><span></span> LOOKING AHEAD</p><h2 id="future-title">2027<span>.</span><br><em>The next chapter.</em></h2><p>Three goals for the year ahead.</p><div class="goals"><article><h3>Launch the choir website</h3><p>Put sheet music and practice recordings together for the choir.</p></article><article><h3>Summer internship</h3><p>Seek practical software engineering experience and learn from a professional team.</p></article><article><h3>Expand cybersecurity skills</h3><p>Keep learning about systems, networks and security through hands-on practice.</p></article></div><a href="#top" class="button primary">Relive the journey</a></div>
+      <div class="future-inner wrap reveal"><p class="eyebrow"><span></span> LOOKING AHEAD</p><h2 id="future-title">2027<span>.</span><br><em>The next chapter.</em></h2><p>Three goals for the year ahead.</p><div class="goals"><article><h3>Launch the choir website</h3><p>Put sheet music and practice recordings together for the choir.</p></article><article><h3>Summer internship</h3><p>Seek practical software engineering experience and learn from a professional team.</p></article><article><h3>Expand cybersecurity skills</h3><p>Keep learning about systems, networks and security through hands-on practice.</p></article></div><button id="replay" class="button primary">Replay my story</button> <a class="button secondary" href="#top">Back to top</a></div>
     </section>
   </main>
-  <footer class="wrap footer"><a class="wordmark" href="#top"><span class="mark"></span> JOURNEY <strong>2026</strong></a><p>Real memories, AI-assisted storytelling. Illustrations are AI-generated and represent the experiences.</p><span>Made for the 2026 Year in Review.</span></footer>
+  <footer class="wrap footer"><a class="wordmark" href="#top"><span class="mark"></span> JOURNEY <strong>2026</strong></a><p>Real memories, AI-assisted storytelling. Illustrations are AI-generated and represent the experiences.</p><nav aria-label="Professional links"><a href="https://github.com/michael49728">GitHub</a><a href="https://www.linkedin.com/in/michael-portash-759518283/">LinkedIn</a><a href="https://github.com/michael49728/2026-year-in-review">Source code</a></nav></footer>
+<aside id="transport" aria-label="Story controls" hidden>
+  <input type="range" min="0" max="120" value="0" id="seek" aria-label="Story time">
+  <div class="transportRow"><span id="clock">0:00 / 2:00</span>
+  <button id="back" aria-label="Previous chapter" title="Previous chapter">❮</button><button id="toggleStory">Pause</button><button id="forward" aria-label="Next chapter" title="Next chapter">❯</button>
+  <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+  <button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button><button id="exitStory" aria-label="Exit story" title="Exit story">×</button></div>
+  </aside>
 </body>
 </html>

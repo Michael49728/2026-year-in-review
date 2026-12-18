@@ -1,21 +1,25 @@
 # 2026 — The Journey So Far
 
-An interactive year in review built with HTML, CSS, JavaScript and ChatGPT. All thirteen illustrations are AI-generated interpretations of memories. The site has no external dependencies, tracking scripts, or backend.
+[Play the story](https://michael49728.github.io/2026-year-in-review/)
+
+![Sunset over a Washington mountain road and the opening chapter](assets/preview.jpg)
+
+My first quarter at UW Bothell ended with a team project. I built the trivia game for our Discord bot. This year in review lets you play a version of it, explore a few Washington trips and see how a Raspberry Pi filters example DNS requests.
 
 ## Explore
 
-- Follow the timeline from January through the year-end recap.
-- Browse the travel and hobby galleries. Each advances every 10 visible seconds, or 45 seconds after a manual choice. Pause slides holds the current gallery.
-- Play the original ambient instrumental “Lakeside, after dusk” using the music control. The 96-second loop starts only after a click.
-- Solve a mate-in-one chess puzzle using the rook, hint and reset controls.
-- Play five questions from a 20-question bank. Replay excludes the preceding round.
-- Compare two simulated Pi-hole requests. No requests leave the demo.
-- Use Pause motion to disable snowfall, transitions and counting effects.
+- Choose **Play my story** for a two-minute guided tour with music. Choose **Explore manually** to read at your own pace.
+- Pause, scrub through the timeline or choose 0.75×, 1× or 1.5×. With the pause button focused, use Space to pause or resume and the left and right arrows to change scenes. Escape closes the tour.
+- Select piano, acoustic guitar or ambient music. Use device volume if your browser controls audio levels.
+- Try five chess positions per difficulty. White moves first. Select a piece, then its destination. The black king replies automatically. Use the arrow keys to move focus on the board.
+- Play five randomized trivia questions with an optional timer. The Pi-hole demonstration is a simulation and makes no DNS queries.
 
-## Run
+## Run locally
 
-Open index.html in a modern browser. For GitHub Pages, keep index.html, script.js, style.css and assets/ at the publishing root. All paths are relative. No build step is required.
+Open index.html in a browser. No installation, account or build step is required. Keep the assets folder beside the HTML, CSS and JavaScript.
 
-## Accessibility
+## GitHub Pages
 
-Keyboard users can use Tab and Enter to activate the controls. The site respects reduced-motion preferences. Chess squares are labeled by coordinate and piece.
+Use the main branch and the repository root as the publishing source. If you rename the repository, update the social image URL in index.html and the story link here. Confirm the cover and audio load after deployment.
+
+Created with ChatGPT, HTML, CSS and vanilla JavaScript for Handshake AI Skills Studio. The illustrations represent real memories. The instrumental tracks use synthesized sounds.
